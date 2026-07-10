@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+
+.hero {
+  padding: var(--space-9) 0 var(--space-8);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-4);
+}
+
+.hero h1 {
+  font-size: var(--text-5xl);
+  margin-bottom: var(--space-5);
+}
+.hero h1 .accent-word { color: var(--color-accent); }
+
+.hero-sub {
+  font-size: var(--text-lg);
+  max-width: 46ch;
+  margin-bottom: var(--space-6);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Hero code panel — the signature element */
+.hero-code-panel {
+  background: var(--color-code-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.hero-code-titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.hero-code-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--color-border-strong);
+}
+.hero-code-filename {
+  margin-left: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+.hero-code-body {
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-code-text);
+  line-height: 1.8;
+  min-height: 220px;
+}
+.hero-code-body .tok-kw { color: var(--color-code-accent); }
+.hero-code-body .tok-str { color: #E0A83E; }
+.hero-code-body .tok-fn { color: #3FCB8E; }
+.hero-code-body .tok-com { color: var(--color-text-faint); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+}
+
+/* ---- Why learn here / feature grid ---- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+@media (max-width: 800px) {
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .feature-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Course preview ---- */
+.course-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+@media (max-width: 800px) {
+  .course-preview-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Testimonials (placeholder) ---- */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+.testimonial-card p { color: var(--color-text); font-style: italic; }
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.testimonial-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+}
+@media (max-width: 800px) {
+  .testimonial-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Final CTA band ---- */
+.cta-band {
+  background: var(--color-accent);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--color-accent-text);
+}
+.cta-band h2 { color: var(--color-accent-text); }
+.cta-band p { color: color-mix(in srgb, var(--color-accent-text) 85%, transparent); }
+.cta-band .btn-primary {
+  background: var(--color-accent-text);
+  color: var(--color-accent);
+}
+.cta-band .btn-primary:hover { background: var(--color-accent-text); opacity: 0.9; }

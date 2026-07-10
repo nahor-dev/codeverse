@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Courses catalog page
+   ========================================================================== */
+
+.courses-hero {
+  padding: var(--space-8) 0 var(--space-6);
+  text-align: center;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  padding-bottom: var(--space-9);
+}
+@media (max-width: 900px) {
+  .courses-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .courses-grid { grid-template-columns: 1fr; }
+}
+
+.course-card .course-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.course-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-faint);
+}
+
+/* ---- Python course landing intro (top of sidebar page) ---- */
+.course-intro {
+  padding: var(--space-7) 0 var(--space-3);
+}
+.course-intro-meta {
+  display: flex;
+  gap: var(--space-5);
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-5);
+}

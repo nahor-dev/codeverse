@@ -1,0 +1,227 @@
+/* ==========================================================================
+   CodeVerse — Layout
+   Header, footer, sidebar, and page-level grid structures.
+   ========================================================================== */
+
+/* ---- Header ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+.brand:hover { color: var(--color-text); }
+.brand .brand-mark {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+}
+.main-nav a {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  padding: var(--space-2) 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  padding: var(--space-2);
+}
+
+@media (max-width: 860px) {
+  .main-nav ul { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .main-nav.is-open ul {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: var(--header-height);
+    left: 0; right: 0;
+    background: var(--color-bg-raised);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-4) var(--space-6);
+    gap: var(--space-3);
+  }
+}
+
+/* ---- Footer ---- */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) 0 var(--space-6);
+  margin-top: var(--space-9);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-6);
+}
+.footer-col h4 {
+  font-size: var(--text-sm);
+  color: var(--color-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-3);
+}
+.footer-col ul { list-style: none; padding: 0; }
+.footer-col a { color: var(--color-text-muted); font-size: var(--text-sm); }
+.footer-col a:hover { color: var(--color-text); }
+.footer-bottom {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- Course page: sidebar + content grid ---- */
+.course-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  gap: var(--space-7);
+  align-items: start;
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-9);
+}
+
+.lesson-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-5));
+  background: var(--color-bg-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  max-height: calc(100vh - var(--header-height) - var(--space-7));
+  overflow-y: auto;
+}
+
+.lesson-sidebar h3 {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-3);
+}
+
+.lesson-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.lesson-nav-item a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.lesson-nav-item a:hover { background: var(--color-bg-sunken); color: var(--color-text); }
+.lesson-nav-item a.is-active {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+.lesson-nav-item .lesson-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+  width: 1.5em;
+  flex-shrink: 0;
+}
+.lesson-nav-item.is-complete .lesson-num::after {
+  content: "✓";
+  color: var(--color-success);
+}
+
+@media (max-width: 900px) {
+  .course-layout { grid-template-columns: 1fr; }
+  .lesson-sidebar { position: static; max-height: none; }
+}
+
+/* ---- Lesson page content column ---- */
+.lesson-content { min-width: 0; }
+
+.lesson-section {
+  margin-bottom: var(--space-8);
+}
+.lesson-section h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-2xl);
+}
+
+/* ---- Generic section spacing on static pages ---- */
+.section {
+  padding: var(--space-9) 0;
+}
+.section-header {
+  max-width: 640px;
+  margin: 0 auto var(--space-7);
+  text-align: center;
+}

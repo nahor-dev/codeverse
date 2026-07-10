@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Lesson page
+   ========================================================================== */
+
+.lesson-header h1 {
+  font-size: var(--text-4xl);
+}
+
+.lesson-placeholder-note {
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text-faint);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+  background: var(--color-bg-sunken);
+}
+
+.examples-block pre {
+  margin-bottom: var(--space-3);
+}
+
+.mark-complete-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-8);
+  background: var(--color-bg-raised);
+}

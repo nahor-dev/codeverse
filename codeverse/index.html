@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeVerse — Learn to code, one clear lesson at a time</title>
+<meta name="description" content="A beautifully designed programming course platform. Start with Python, taught through written lessons built for complete beginners.">
+
+<!-- Apply saved theme before paint to avoid flash of wrong theme -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('codeverse_theme');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+
+<a href="#main" class="sr-only">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">&lt;/&gt;</span> CodeVerse</a>
+
+    <nav class="main-nav" data-main-nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="course-python.html">Python Course</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="search-trigger" data-search-trigger aria-label="Search lessons">
+        <span>Search</span> <kbd>⌘K</kbd>
+      </button>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+        <span class="icon-sun">☀</span>
+        <span class="icon-moon">☾</span>
+      </button>
+      <button class="nav-toggle" data-nav-toggle aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="container hero">
+    <div class="reveal is-visible">
+      <div class="hero-eyebrow">&gt; welcome to CodeVerse</div>
+      <h1>Learn to code<br>without the <span class="accent-word">overwhelm</span>.</h1>
+      <p class="hero-sub">focused written notes, and quizzes that actually explain themselves — built for people writing their first line of code.</p>
+      <div class="hero-actions">
+        <a href="course-python.html" class="btn btn-primary">Start the Python course</a>
+        <a href="courses.html" class="btn btn-secondary">Browse all courses</a>
+      </div>
+    </div>
+
+    <div class="hero-code-panel reveal is-visible">
+      <div class="hero-code-titlebar">
+        <span class="hero-code-dot"></span>
+        <span class="hero-code-dot"></span>
+        <span class="hero-code-dot"></span>
+        <span class="hero-code-filename">hello.py</span>
+      </div>
+      <pre class="hero-code-body" data-typewriter></pre>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-header reveal">
+      <h2>Why learn here</h2>
+      <p>Every part of CodeVerse is designed around one question: what actually helps a beginner learn?</p>
+    </div>
+    <div class="feature-grid reveal-group" data-features></div>
+  </section>
+
+  <section class="container section">
+    <div class="section-header reveal">
+      <h2>Courses</h2>
+      <p>Start with Python. More languages are on the way.</p>
+    </div>
+    <div class="course-preview-grid reveal-group" data-course-preview></div>
+  </section>
+
+  <section class="container section">
+    <div class="section-header reveal">
+      <h2>What learners say</h2>
+    </div>
+    <div class="testimonial-grid reveal-group" data-testimonials></div>
+  </section>
+
+  <section class="container" style="padding-bottom: var(--space-9);">
+    <div class="cta-band reveal">
+      <h2>Ready to write your first program?</h2>
+      <p>Jump into Lesson 1 — no setup guesswork, no jargon.</p>
+      <a href="course-python.html" class="btn btn-primary">Start learning free</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="brand"><span class="brand-mark">&lt;/&gt;</span> CodeVerse</a>
+        <p style="margin-top: var(--space-3); max-width: 32ch;">A programming education platform built one clear lesson at a time.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="course-python.html">Python</a></li>
+          <li><a href="progress.html">My progress</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Home</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.youtube.com/@CodeVerse-72" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://github.com/nahor-dev" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CodeVerse. All rights reserved.</span>
+      <span>Built with HTML, CSS &amp; JavaScript.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Search overlay -->
+<div class="search-overlay" data-search-overlay>
+  <div class="search-panel">
+    <div class="search-input-row">
+      <span>🔍</span>
+      <input type="text" data-search-input placeholder="Search lessons..." aria-label="Search lessons">
+    </div>
+    <div class="search-results" data-search-results></div>
+  </div>
+</div>
+
+<!-- Data -->
+<script src="data/courses.js"></script>
+<script src="data/lessons/python.js"></script>
+<!-- Core modules -->
+<script src="js/progress.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/search.js"></script>
+<script src="js/render/renderCard.js"></script>
+<!-- Page script -->
+<script src="js/pages/home.js"></script>
+</body>
+</html>
