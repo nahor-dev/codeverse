@@ -1,110 +1,103 @@
-# 🚀 CodeVerce
+# CodeVerse
 
-**CodeVerce** is an interactive programming learning platform designed to help students learn programming through structured notes, theory quizzes, and hands-on coding practice.
+CodeVerse is a modern, static learning platform for beginners who want to learn programming in a structured and engaging way. The project combines clear lesson content, interactive quizzes, progress tracking, and a polished responsive UI.
 
-The goal of CodeVerce is to make self-learning more organized by providing everything needed to understand a topic in one place—from explanations to practice problems.
+## What this project includes
 
----
+- A landing page with a strong intro and learning journey
+- Course and lesson pages for Python learning
+- A progress page that tracks completed lessons in the browser
+- A client-side search experience for lessons
+- Light/dark theme support
+- A clean, responsive design built with HTML, CSS, and vanilla JavaScript
 
-## ✨ Features
-
-- 📚 Well-organized programming notes
-- 📝 Interactive theory quizzes
-- 💻 Practical coding exercises
-- 📈 Track learning progress
-- 📱 Responsive design
-- 🌙 Modern and clean user interface
-
----
-
-## 🛠️ Built With
+## Tech stack
 
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript (vanilla)
+- Local browser storage for progress and theme settings
 
----
+## Current project structure
 
-## 🎯 Project Goals
-
-CodeVerce aims to:
-
-- Make programming easier to learn
-- Provide structured learning instead of scattered resources
-- Help students practice what they learn immediately
-- Create a free platform for anyone interested in programming
-
----
-
-## 📸 Screenshots
-
-> Screenshots coming soon.
-
----
-
-## 🚧 Roadmap
-
-- [x] Landing Page
-- [ ] Authentication
-- [ ] Course Pages
-- [ ] Programming Notes
-- [ ] Interactive Quizzes
-- [ ] Coding Challenges
-- [ ] User Dashboard
-- [ ] Progress Tracking
-- [ ] Dark Mode
-- [ ] Certificates
-- [ ] AI Learning Assistant
-
----
-
-## 📂 Project Structure
-
-```
-CodeVerce/
-│
+```text
+codeverse/
+├── about.html
+├── course-python.html
+├── courses.html
 ├── index.html
+├── lesson.html
+├── progress.html
+├── assets/
 ├── css/
+│   ├── animations.css
+│   ├── base.css
+│   ├── components.css
+│   ├── layout.css
+│   ├── tokens.css
+│   └── pages/
+├── data/
+│   ├── courses.js
+│   ├── SCHEMA.md
+│   └── lessons/
+├── docs/
+│   ├── codeverse-spec.md
+│   └── roadmap.md
 ├── js/
-├── images/
-├── pages/
-└── assets/
+│   ├── progress.js
+│   ├── search.js
+│   ├── theme.js
+│   ├── ui.js
+│   ├── pages/
+│   └── render/
 ```
 
----
+## How to run locally
 
-## 💡 Future Plans
+1. Open the project folder in your editor.
+2. Start a simple local server, or open the HTML files directly in a browser.
+3. For the best experience, use a live server extension if available.
 
-- Support multiple programming languages
-- Personalized learning paths
-- Daily coding challenges
-- Community discussions
-- Leaderboards
-- Code playground
-- AI-powered study assistant
+## Status
 
----
+The site currently includes:
 
-## 🤝 Contributing
+- Home page
+- Courses page
+- Python course overview
+- Lesson template
+- Progress tracking
+- Search experience
+- About page
 
-Contributions, suggestions, and feedback are welcome.
+## Screenshots
 
-If you'd like to improve CodeVerce, feel free to fork the repository and submit a pull request.
+Here are a few preview images of the project:
 
----
+![CodeVerse screenshot 1](codeverse/assets/screenshot/Screenshot%202026-07-10%20180930.png)
 
-## 📄 License
+![CodeVerse screenshot 2](codeverse/assets/screenshot/Screenshot%202026-07-10%20180921.png)
 
-This project is licensed under the MIT License.
+![CodeVerse screenshot 3](codeverse/assets/screenshot/Screenshot%202026-07-10%20180909.png)
 
----
+![CodeVerse screenshot 4](codeverse/assets/screenshot/Screenshot%202026-07-10%20180854.png)
 
-## 👨‍💻 Author
+## Roadmap
 
-**Nahor**
+Planned next steps include:
+
+- More lesson content and richer examples
+- Expanded quiz coverage
+- More course topics beyond Python
+- Better polish and accessibility improvements
+- Optional backend integration in the future
+
+## Contributing
+
+Contributions and suggestions are welcome. If you would like to improve the project, feel free to fork the repository and submit a pull request.
+
+## Author
+
+Nahor
 
 GitHub: https://github.com/nahor-dev
-
----
-
-⭐ If you like this project, consider giving it a star!
