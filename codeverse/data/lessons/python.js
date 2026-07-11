@@ -185,7 +185,322 @@ print("Done with the loop")            # this line does NOT (no indent)
       challenge: ['Search "How does Python\'s interpreter and memory management work internally (CPython, GIL, garbage collection)" and explain how CPython executes code, what the GIL is, and how reference counting plus cycle detection manage memory.'],
     },
   },
-  placeholderLesson('python-installing', 'Installing Python', 2),
+  {
+    id: 'python-installing',
+    title: 'Installing Python',
+    courseId: 'python',
+    order: 2,
+    readingTime: '6 min',
+    difficulty: 'Beginner',
+    isDemo: false,
+    notes: `# Getting Started with Python & Basic Syntax
+
+## 1. Installing Python
+
+- Many Windows and Mac computers already come with **Python pre-installed**.
+- To check if Python is installed, open your terminal or command line and run:
+
+\`\`\`bash
+python --version
+\`\`\`
+
+or, on some Mac/Linux systems:
+
+\`\`\`bash
+python3 --version
+\`\`\`
+
+- If it is not installed, download it for free from the official website: https://www.python.org/
+
+- **Windows**: Download the .exe installer, run it, and make sure to check **"Add python.exe to PATH"** before clicking Install — this makes running Python from the command line much easier later.
+- **Mac**: Download the .pkg installer, open it, and click "Continue" through the setup until installation finishes.
+- **Linux**: Most major distributions (Ubuntu, Debian, Fedora) come with Python pre-installed. If not, install it through your distro's package manager or from python.org.
+
+> **Note:** On some older macOS/Linux systems, \`python\` may point to outdated **Python 2**, while \`python3\` points to **Python 3**. Since Python 2 is end-of-life, always use \`python3\` for new development if both exist on your system.
+
+## 2. Ways to Run Python Code
+
+There are three main ways to run Python:
+
+### A. Run Python Online
+
+Several websites offer free in-browser Python editors that let you write and run code with no installation needed — useful for quick practice or testing small snippets.
+
+### B. Run a Python Script (.py file)
+
+1. Write your code in a text editor or IDE and save it with a **.py** extension (for example, \`hello.py\`).
+
+\`\`\`python
+print("Hello, World!")
+\`\`\`
+
+2. Open your terminal, navigate to the folder containing the file, and run:
+
+\`\`\`bash
+python hello.py
+\`\`\`
+
+(or \`python3 hello.py\` depending on your system)
+
+3. The output will appear directly in the terminal.
+
+### C. Use the Python Interactive Shell (REPL)
+
+- Typing \`python\` (or \`py\`) in the terminal — with no filename — opens the interactive shell, shown by the \`>>>\` prompt.
+- You can type one command at a time and see results immediately. This is great for quick experiments.
+- The shell works on a REPL cycle: **Read → Evaluate → Print → Loop**.
+- To exit the shell: type \`exit()\`, or press \`Ctrl+D\` (Mac/Linux) / \`Ctrl+Z\` then \`Enter\` (Windows).
+
+**Example:**
+
+\`\`\`python
+>>> print("Hello, World!")
+Hello, World!
+\`\`\`
+
+## 3. Code Editors & IDEs
+
+While you can write Python in any plain text editor, an **IDE** makes development easier by bundling a code editor, terminal, and debugging tools together. Popular choices include:
+
+- **VS Code**
+- **PyCharm**
+- **Thonny** (often recommended for beginners)
+- **IDLE** (comes bundled with Python by default)
+
+## 4. Checking the Python Version in Code
+
+You can check the Python version being used inside a script itself with the \`sys\` module:
+
+\`\`\`python
+import sys
+print(sys.version)
+\`\`\`
+
+## 5. Python Syntax Basics
+
+### Statements
+
+- A **statement** is a single instruction that Python executes (for example, \`print("Python is fun!")\`).
+- A statement usually ends when the line ends — no semicolon (; ) needed, unlike Java or C.
+- Multiple statements are executed in order, one at a time, from top to bottom.
+
+### Indentation
+
+- Python uses **indentation (spaces)**, not curly brackets, to define a block of code — such as the body of an \`if\` statement, loop, or function.
+- The number of spaces is up to you (4 spaces is the common standard), but **all lines in the same block must use the same amount** — otherwise Python raises a \`SyntaxError\`.
+
+\`\`\`python
+if 5 > 2:
+    print("Five is greater than two!")
+\`\`\`
+
+### Variables
+
+- A variable is created simply by assigning a value to it — no special declaration keyword needed.
+
+\`\`\`python
+x = 5
+y = "Hello, World!"
+\`\`\`
+
+### Comments
+
+- Comments start with \`#\` and are ignored when the code runs. They are used to explain code for readability.
+
+\`\`\`python
+# This is a comment
+print("Hello, World!")
+\`\`\`
+
+### Semicolons (Rarely Used)
+
+- Semicolons are optional and can separate multiple statements on one line, but this is discouraged since it hurts readability.
+
+\`\`\`python
+print("Hello"); print("How are you?")
+\`\`\`
+
+- **Best practice:** one statement per line.
+
+### Output with \`print()\`
+
+- \`print()\` displays text or values, and moves to a new line after each call by default.
+
+\`\`\`python
+print("Hello World!")
+print("I am learning Python.")
+\`\`\`
+
+- Text must be inside quotes — either "double" or 'single' quotes both work.
+- To print on the same line, use the \`end\` parameter:
+
+\`\`\`python
+print("Hello World!", end=" ")
+print("I will print on the same line.")
+\`\`\`
+
+- Numbers are not placed inside quotes, and can be used in expressions directly:
+
+\`\`\`python
+print(3 + 3)
+print("I am", 35, "years old.")
+\`\`\`
+
+> **Example:** This program shows variables, output, and indentation with an if/else block.
+
+\`\`\`python
+# This program greets a student and shows their score
+
+name = "CodeVerse"        # variable assignment
+score = 85                 # variable assignment
+
+print("Welcome,", name)    # print with mixed text and variable
+
+if score > 80:              # indentation starts here
+    print("Great job! You passed with a high score.")
+    print("Your score is:", score, end=" ")
+    print("out of 100")
+else:
+    print("Keep practicing!")
+
+print("Program finished.")  # back to no indentation — outside the if/else
+\`\`\`
+
+**Output:**
+
+\`\`\`text
+Welcome, CodeVerse
+Great job! You passed with a high score.
+Your score is: 85 out of 100
+Program finished.
+\`\`\`
+`,
+    examples: [],
+    summary: 'Getting started with Python involves three simple steps: installing the interpreter, choosing how to run your code (script file, interactive shell, or browser editor), and picking a code editor or IDE to work in. Once set up, Python\'s basic syntax — statements, indentation, variables, comments, and print() — forms the foundation for everything else you\'ll learn in the language.',
+    quiz: [
+      {
+        question: '1. Which command checks if Python is installed on your system?',
+        options: [
+          'A) python check',
+          'B) python --version',
+          'C) python -install',
+          'D) check python',
+        ],
+        correctIndex: 1,
+        explanation: 'The command python --version checks the installed Python version.',
+      },
+      {
+        question: '2. On Windows installation, what option should you check to make running Python from the command line easier later?',
+        options: [
+          'A) Enable debug mode',
+          'B) Add python.exe to PATH',
+          'C) Install for all users',
+          'D) Create desktop shortcut',
+        ],
+        correctIndex: 1,
+        explanation: 'Adding python.exe to PATH lets you run Python from the command line more easily.',
+      },
+      {
+        question: '3. Why should python3 be used instead of python on some older macOS/Linux systems?',
+        options: [
+          'A) python3 runs faster',
+          'B) python might point to outdated Python 2, which is end-of-life',
+          'C) python does not support the print() function',
+          'D) There is no real difference',
+        ],
+        correctIndex: 1,
+        explanation: 'On some older systems, python points to older Python 2, while python3 uses Python 3.',
+      },
+      {
+        question: '4. What file extension is used to save a Python script?',
+        options: [
+          'A) .python',
+          'B) .pt',
+          'C) .py',
+          'D) .pyt',
+        ],
+        correctIndex: 2,
+        explanation: 'Python scripts are typically saved with the .py extension.',
+      },
+      {
+        question: '5. What does REPL stand for, referring to the Python interactive shell?',
+        options: [
+          'A) Run, Execute, Print, Load',
+          'B) Read, Evaluate, Print, Loop',
+          'C) Read, Execute, Process, Loop',
+          'D) Repeat, Evaluate, Process, Log',
+        ],
+        correctIndex: 1,
+        explanation: 'REPL means Read, Evaluate, Print, Loop.',
+      },
+      {
+        question: '6. How do you exit the Python interactive shell?',
+        options: [
+          'A) Type stop()',
+          'B) Close the terminal window only',
+          'C) Type exit() or press Ctrl+D (Mac/Linux)',
+          'D) Press Enter twice',
+        ],
+        correctIndex: 2,
+        explanation: 'You can exit the shell by typing exit() or pressing Ctrl+D.',
+      },
+      {
+        question: '7. What is an IDE?',
+        options: [
+          'A) A type of Python variable',
+          'B) Integrated Development Environment — a tool combining a code editor, terminal, and debugging tools',
+          'C) A Python built-in function',
+          'D) An online Python hosting service',
+        ],
+        correctIndex: 1,
+        explanation: 'An IDE is an Integrated Development Environment that combines useful development tools.',
+      },
+      {
+        question: '8. In Python, how is a block of code like the body of an if statement defined?',
+        options: [
+          'A) Curly brackets { }',
+          'B) The keyword block',
+          'C) Indentation (whitespace)',
+          'D) Semicolons',
+        ],
+        correctIndex: 2,
+        explanation: 'Python uses indentation to define code blocks.',
+      },
+      {
+        question: '9. What happens if two statements are placed on the same line without a semicolon or newline separating them?',
+        options: [
+          'A) Python runs them automatically in order',
+          'B) Python raises a SyntaxError',
+          'C) Only the first statement runs',
+          'D) Python merges them into one statement',
+        ],
+        correctIndex: 1,
+        explanation: 'Python expects each statement to be separated by a newline, so this causes an error.',
+      },
+      {
+        question: '10. What does the end=" " parameter do inside a print() function?',
+        options: [
+          'A) Ends the entire program',
+          'B) Adds a space instead of a new line after that print statement',
+          'C) Deletes the previous output',
+          'D) Ends the current variable\'s value',
+        ],
+        correctIndex: 1,
+        explanation: 'The end parameter changes the newline behavior so the next output continues on the same line.',
+      },
+    ],
+    practiceProblems: {
+      easy: [
+        'Create a file called hello.py and inside it write a print() statement that outputs your name and a greeting on one line (for example, "Hello, my name is CodeVerse"). Run it two ways: once as a script using python hello.py in the terminal, and once by typing the same line directly into the interactive shell. Compare the two results.'
+      ],
+      medium: [
+        'Write a script that creates two variables — one for a name (text) and one for an age (number) — and prints them together in a sentence using print() with mixed text and numbers, like print("I am", 35, "years old.") from the note. Add a comment above each variable explaining what it stores.'
+      ],
+      challenge: [
+        'Write a script that uses an if statement (if 5 > 2:) with a properly indented block containing two print() statements — the first using end=" " so it stays on the same line as the second. Then, on purpose, make one of the indented lines use a different number of spaces than the other and run the script to see the SyntaxError the note describes. Fix the indentation afterward so it runs correctly.'
+      ],
+    },
+  },
   placeholderLesson('python-variables', 'Variables', 3),
   placeholderLesson('python-data-types', 'Data Types', 4),
   placeholderLesson('python-input', 'Input', 5),

@@ -28,7 +28,7 @@ function renderLessonPage(lesson) {
       </div>
     </header>
 
-    ${lesson.isDemo ? '' : `<p class="lesson-placeholder-note">This lesson's full notes have not been written yet. Content shown below is a placeholder.</p>`}
+    ${lesson.isDemo || (lesson.notes && lesson.notes.includes('This lesson will be added later.')) ? '' : `<p class="lesson-placeholder-note">This lesson's full notes have not been written yet. Content shown below is a placeholder.</p>`}
 
     <section class="lesson-section reveal">
       <h2>Lesson Notes</h2>
@@ -37,18 +37,6 @@ function renderLessonPage(lesson) {
       </div>
     </section>
 
-    <section class="lesson-section reveal">
-      <h2>Examples</h2>
-      <div class="examples-block">
-        ${
-          lesson.examples.length
-            ? lesson.examples
-                .map((ex) => `<pre><code>${escapeHtmlSafe(ex.code)}</code></pre><p style="margin-top:-8px; font-size: var(--text-sm);">${ex.caption}</p>`)
-                .join('')
-            : '<p class="lesson-placeholder-note">Examples will be added later.</p>'
-        }
-      </div>
-    </section>
 
     <section class="lesson-section reveal">
       <h2>Summary</h2>
@@ -143,10 +131,12 @@ function renderPracticeGroup(label, badgeClass, items) {
 function renderMarkdown(markdown) {
   if (!markdown) return '';
 
-  const formatBold = (text) =>
-    text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-
   const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\\]\\]/g, '\\$&');
+
+  const formatInline = (text) =>
+    escapeHtmlSafe(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
 
   const attachTooltips = (html) =>
     Object.entries(TOOLTIP_TERMS).reduce((result, [term, tip]) => {
@@ -158,37 +148,87 @@ function renderMarkdown(markdown) {
       );
     }, html);
 
-  const html = markdown
-    .split('\n\n')
-    .map((block) => {
-      const trimmed = block.trim();
-      if (!trimmed) return '';
+  const lines = markdown.split('\n');
+  const htmlParts = [];
+  let i = 0;
 
-      if (trimmed.startsWith('# ')) {
-        return `<h1>${formatBold(escapeHtmlSafe(trimmed.slice(2)))}</h1>`;
-      }
-      if (trimmed.startsWith('## ')) {
-        return `<h2>${formatBold(escapeHtmlSafe(trimmed.slice(3)))}</h2>`;
-      }
-      if (trimmed.startsWith('### ')) {
-        return `<h3>${formatBold(escapeHtmlSafe(trimmed.slice(4)))}</h3>`;
-      }
-      if (trimmed.startsWith('- ')) {
-        const items = trimmed
-          .split('\n')
-          .map((line) => `<li>${formatBold(escapeHtmlSafe(line.slice(2)))}</li>`)
-          .join('');
-        return `<ul>${items}</ul>`;
-      }
-      if (/^[A-Za-z].*\n-{3,}/.test(trimmed)) {
-        const [title, ...rest] = trimmed.split('\n');
-        return `<h3>${formatBold(escapeHtmlSafe(title))}</h3><p>${formatBold(escapeHtmlSafe(rest.join(' ')))}</p>`;
-      }
-      return `<p>${formatBold(escapeHtmlSafe(trimmed)).replace(/\n/g, '<br>')}</p>`;
-    })
-    .join('');
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
 
-  return attachTooltips(html);
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    if (trimmed.startsWith('```')) {
+      const language = trimmed.slice(3).trim();
+      const codeLines = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) i += 1;
+      htmlParts.push(`<pre><code${language ? ` class="language-${escapeHtmlSafe(language)}"` : ''}>${escapeHtmlSafe(codeLines.join('\n'))}</code></pre>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('>')) {
+      const quoteLines = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) {
+        quoteLines.push(lines[i].replace(/^>\s?/, '').trim());
+        i += 1;
+      }
+      htmlParts.push(`<div class="callout">${formatInline(quoteLines.join(' '))}</div>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('# ')) {
+      htmlParts.push(`<h1>${formatInline(trimmed.slice(2))}</h1>`);
+      i += 1;
+      continue;
+    }
+    if (trimmed.startsWith('## ')) {
+      htmlParts.push(`<h2>${formatInline(trimmed.slice(3))}</h2>`);
+      i += 1;
+      continue;
+    }
+    if (trimmed.startsWith('### ')) {
+      htmlParts.push(`<h3>${formatInline(trimmed.slice(4))}</h3>`);
+      i += 1;
+      continue;
+    }
+
+    if (/^\d+\.\s/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+\.\s/, ''));
+        i += 1;
+      }
+      htmlParts.push(`<ol>${items.map((item) => `<li>${formatInline(item)}</li>`).join('')}</ol>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('- ')) {
+      const items = [];
+      while (i < lines.length && lines[i].trim().startsWith('- ')) {
+        items.push(lines[i].trim().slice(2));
+        i += 1;
+      }
+      htmlParts.push(`<ul>${items.map((item) => `<li>${formatInline(item)}</li>`).join('')}</ul>`);
+      continue;
+    }
+
+    const paragraphLines = [];
+    while (i < lines.length && lines[i].trim() && !lines[i].trim().startsWith('```') && !lines[i].trim().startsWith('>') && !lines[i].trim().startsWith('# ') && !lines[i].trim().startsWith('## ') && !lines[i].trim().startsWith('### ') && !lines[i].trim().startsWith('- ') && !/^\d+\.\s/.test(lines[i].trim())) {
+      paragraphLines.push(lines[i].trim());
+      i += 1;
+    }
+    htmlParts.push(`<p>${formatInline(paragraphLines.join(' '))}</p>`);
+  }
+
+  return attachTooltips(htmlParts.join(''));
 }
 
 function escapeHtmlSafe(str) {
