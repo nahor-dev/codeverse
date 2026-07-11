@@ -28,7 +28,7 @@ function renderLessonPage(lesson) {
       </div>
     </header>
 
-    ${lesson.isDemo || (lesson.notes && lesson.notes.includes('This lesson will be added later.')) ? '' : `<p class="lesson-placeholder-note">This lesson's full notes have not been written yet. Content shown below is a placeholder.</p>`}
+    ${(!lesson.isDemo && lesson.notes && lesson.notes.includes('This lesson will be added later.')) ? `<p class="lesson-placeholder-note">This lesson's full notes have not been written yet. Content shown below is a placeholder.</p>` : ''}
 
     <section class="lesson-section reveal">
       <h2>Lesson Notes</h2>
